@@ -1,0 +1,43 @@
+CREATE TABLE Students (
+    roll_no INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    department TEXT NOT NULL,
+    phone TEXT UNIQUE,
+    city TEXT
+);
+
+CREATE TABLE Courses (
+    subject_id INTEGER PRIMARY KEY,
+    subject_name TEXT NOT NULL,
+    subject_type TEXT,
+    duration INTEGER
+);
+
+CREATE TABLE Enrolments (
+    registration_id INTEGER PRIMARY KEY,
+    roll_no INTEGER,
+    subject_id INTEGER,
+    academic_year TEXT,
+    grade TEXT,
+    FOREIGN KEY (roll_no) REFERENCES Students(roll_no),
+    FOREIGN KEY (subject_id) REFERENCES Courses(subject_id)
+);
+
+INSERT INTO Students VALUES
+(201, 'Karthik', 'Mechanical', '9876500001', 'Salem'),
+(202, 'Sanjay', 'CSE', '9876500002', 'Erode'),
+(203, 'Nithya', 'ECE', '9876500003', 'Chennai');
+
+INSERT INTO Courses VALUES
+(301, 'Python Programming', 'Theory', 6),
+(302, 'Computer Networks', 'Theory', 5),
+(303, 'Computer Lab', 'Practical', 4);
+
+INSERT INTO Enrolments VALUES
+(1, 201, 301, '2026-2027', 'A'),
+(2, 202, 302, '2026-2027', 'B'),
+(3, 203, 303, '2026-2027', 'A');
+
+SELECT * FROM Students;
+SELECT * FROM Courses;
+SELECT * FROM Enrolments;
